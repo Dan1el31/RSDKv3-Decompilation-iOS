@@ -224,8 +224,10 @@ jobs:
 
       - name: Build RSDKv3 iOS
         run: |
-          $CXX_IOS -c "$GITHUB_WORKSPACE/dependencies/all/tinyxml2/tinyxml2.cpp" -o tinyxml2.o -arch arm64 -isysroot "$SDK_PATH"
-          ar rcs "$GITHUB_WORKSPACE/dependencies/ios/libModAPIStub.a" tinyxml2.o
+          CXX_BIN=$(xcrun --sdk iphoneos --find clang++)
+          "$CXX_BIN" -c "$GITHUB_WORKSPACE/dependencies/all/tinyxml2/tinyxml2.cpp" -o tinyxml2.o -arch arm64 -isysroot "$SDK_PATH"
+          "$CXX_BIN" -c "$GITHUB_WORKSPACE/SonicCDDecomp/ModAPI.cpp" -o ModAPI.o -arch arm64 -isysroot "$SDK_PATH" -DRETRO_USE_MOD_LOADER=1 -DRETRO_USING_OPENGL=0 -I"$GITHUB_WORKSPACE/SonicCDDecomp" -I"$GITHUB_WORKSPACE/dependencies/all/tinyxml2" -I"$GITHUB_WORKSPACE/ios-deps/include" -I"$GITHUB_WORKSPACE/ios-deps/include/SDL2"
+          ar rcs "$GITHUB_WORKSPACE/dependencies/ios/libModAPIStub.a" tinyxml2.o ModAPI.o
           xcodebuild -project "RSDKv3 ios.xcodeproj" \
             -scheme RSDKv3 \
             -configuration Release \
