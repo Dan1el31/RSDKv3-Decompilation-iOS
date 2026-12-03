@@ -176,7 +176,7 @@ jobs:
 
       - name: Build SDL2
         run: |
-          curl -L "https://libsdl.org/release/SDL2-2.30.7.tar.gz" -o SDL2.tar.gz
+          curl -L "https://github.com" -o SDL2.tar.gz
           tar xzf SDL2.tar.gz && cd SDL2-2.30.7
           mkdir build-ios && cd build-ios
           cmake .. -DCMAKE_SYSTEM_NAME=iOS \
