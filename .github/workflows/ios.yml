@@ -174,10 +174,16 @@ jobs:
           find . -name "libtool" -exec sed -i '' 's/-force_cpusubtype_ALL//g' {} + 2>/dev/null || true
           make -j$(sysctl -n hw.ncpu) && make install
 
+      - name: Checkout SDL2
+        uses: actions/checkout@v4
+        with:
+          repository: libsdl-org/SDL
+          ref: release-2.30.7
+          path: SDL2-2.30.7
+
       - name: Build SDL2
         run: |
-          curl -L "https://github.com" -o SDL2.tar.gz
-          tar xzf SDL2.tar.gz && cd SDL2-2.30.7
+          cd SDL2-2.30.7
           mkdir build-ios && cd build-ios
           cmake .. -DCMAKE_SYSTEM_NAME=iOS \
             -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 \
